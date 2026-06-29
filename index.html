@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অনলাইন পরীক্ষা - রাষ্ট্রবিজ্ঞান (দ্বাদশ শ্রেণী)</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #2c3e50; font-size: 24px; margin-bottom: 5px; }
+        .sub-title { text-align: center; color: #7f8c8d; margin-bottom: 25px; font-size: 16px; }
+        .info-section { background: #e8f4fd; border-left: 4px solid #3498db; padding: 15px; border-radius: 4px; margin-bottom: 25px; }
+        .info-section p { margin: 5px 0; font-size: 14px; color: #2c3e50; font-weight: bold; }
+        .warning-text { color: #c0392b; font-weight: bold; animation: blink 1.5s infinite; }
+        @keyframes blink { 50% { opacity: 0.5; } }
+        .student-details { margin-bottom: 25px; padding: 15px; border: 1px solid #ddd; border-radius: 4px; background: #fafafa; }
+        .student-details label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .student-details input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        .question-block { margin-bottom: 25px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 6px; background: #fff; transition: all 0.3s; }
+        .question-block:hover { border-color: #3498db; box-shadow: 0 2px 8px rgba(52,152,219,0.1); }
+        .question-text { font-size: 16px; font-weight: bold; margin-bottom: 12px; color: #2c3e50; }
+        .options-list { list-style: none; padding: 0; margin: 0; }
+        .option-item { margin-bottom: 8px; }
+        .option-item label { display: block; padding: 10px 15px; background: #f8f9fa; border: 1px solid #dcdde1; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+        .option-item input { margin-right: 10px; transform: scale(1.1); vertical-align: middle; }
+        .option-item input:checked + span { font-weight: bold; color: #2980b9; }
+        .option-item label:hover { background: #eef2f7; }
+        .btn-submit { display: block; width: 100%; padding: 14px; background: #27ae60; color: white; border: none; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 6px rgba(39,174,96,0.2); }
+        .btn-submit:hover { background: #219653; }
+        .start-screen { text-align: center; padding: 40px 20px; }
+        .btn-start { padding: 12px 35px; background: #3498db; color: white; border: none; border-radius: 5px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        .quiz-area { display: none; }
+        .result-screen { display: none; padding: 20px 10px; }
+        .result-header { text-align: center; margin-bottom: 30px; }
+        .score-box { font-size: 48px; font-weight: bold; color: #27ae60; margin: 20px 0; text-align: center; }
+        .lock-screen { display: none; text-align: center; padding: 50px 20px; color: #c0392b; }
+        .lock-screen h2 { font-size: 28px; }
+        
+        /* ভুল উত্তরের তালিকা সেকশনের স্টাইল */
+        .review-section { margin-top: 35px; border-top: 2px dashed #bdc3c7; padding-top: 25px; }
+        .review-title { color: #c0392b; font-size: 20px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+        .review-card { background: #fff5f5; border: 1px solid #f5c6cb; border-left: 5px solid #d9534f; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+        .review-q { font-weight: bold; color: #2c3e50; margin-bottom: 8px; font-size: 16px; }
+        .review-wrong { color: #c0392b; font-size: 15px; margin: 6px 0; font-weight: 500; }
+        .review-correct { color: #27ae60; font-size: 15px; margin: 6px 0; font-weight: bold; }
+        .no-errors { color: #27ae60; text-align: center; font-size: 18px; font-weight: bold; background: #ebf7ee; padding: 20px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="startScreen" class="start-screen">
+        <h1>অনলাইন মূল্যায়ন পরীক্ষা (ক্লাস ১২)</h1>
+        <p class="sub-title">বিষয়: রাষ্ট্রবিজ্ঞান | দ্বিতীয় অধ্যায়: দ্বিতীয় বিশ্বযুদ্ধোত্তর পর্বে আন্তর্জাতিক সম্পর্ক</p>
+        
+        <div class="student-details">
+            <label for="studentName">ছাত্র/ছাত্রীর পুরো নাম লেখো:</label>
+            <input type="text" id="studentName" placeholder="এখানে তোমার নাম লেখো..." required>
+        </div>
+        
+        <div class="info-section" style="text-align: left;">
+            <p>⚠️ পরীক্ষার কঠোর নিয়মাবলী ও শর্তাবলী:</p>
+            <p style="color: #c0392b;">১. এই পরীক্ষা চলাকালীন তুমি কোনোভাবেই ব্রাউজারের ট্যাব পরিবর্তন করতে বা অন্য কোনো অ্যাপে (যেমন Google, WhatsApp) যেতে পারবে না।</p>
+            <p style="color: #c0392b;">২. পরীক্ষা স্ক্রিন থেকে একবারের জন্য বের হলে, ট্যাব রিফ্রেশ করলে বা অন্য উইন্ডো খুললে পরীক্ষাটি স্বয়ংক্রিয়ভাবে বাতিল ও লক হয়ে যাবে।</p>
+            <p>৩. প্রতিটি সঠিক উত্তরের জন্য ১ নম্বর যোগ হবে। ভুল উত্তর দিলে কোনো নম্বর কাটা যাবে না, অর্থাৎ ০ পাবে।</p>
+            <p style="color: #2980b9;">৪. পরীক্ষা শেষে সাবমিট করার পর তুমি যে প্রশ্নগুলোর উত্তর ভুল দিয়েছ, তার তালিকা সঠিক উত্তর সহ দেখতে পাবে।</p>
+        </div>
+        <button class="btn-start" onclick="startQuiz()">পরীক্ষা শুরু করো</button>
+    </div>
+
+    <div id="quizArea" class="quiz-area">
+        <h1 style="font-size: 20px; text-align: center;">পরীক্ষা চলছে...</h1>
+        <div class="info-section">
+            <p>পরীক্ষার্থী: <span id="displayStudentName" style="color:#2980b9;"></span></p>
+            <p class="warning-text">সতর্কতা: অন্য কোনো ট্যাবে বা অ্যাপে গেলে পরীক্ষা বাতিল হয়ে যাবে!</p>
+        </div>
+        
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <div id="questionsContainer"></div>
+            <button type="submit" class="btn-submit">উত্তরপত্র জমা দাও (Submit)</button>
+        </form>
+    </div>
+
+    <div id="resultScreen" class="result-screen">
+        <div class="result-header">
+            <h2>পরীক্ষা সফলভাবে জমা হয়েছে!</h2>
+            <p>ধন্যবাদ, <span id="resultStudentName" style="font-weight: bold;"></span>। তোমার উত্তরপত্র মূল্যায়িত হয়েছে।</p>
+            <div class="score-box"><span id="scoreText">0</span> / 45</div>
+            <p style="color: #7f8c8d; font-size: 14px;">(সঠিক উত্তরের ভিত্তিতে প্রতিটির জন্য ১ নম্বর দেওয়া হয়েছে)</p>
+        </div>
+
+        <div class="review-section">
+            <div class="review-title">⚠️ তোমার করা ভুল উত্তরগুলোর তালিকা ও সমাধান</div>
+            <div id="reviewContainer"></div>
+        </div>
+    </div>
+
+    <div id="lockScreen" class="lock-screen">
+        <h2>⚠️ পরীক্ষা লক হয়ে গেছে!</h2>
+        <p>তুমি পরীক্ষার নিয়ম লঙ্ঘন করে স্ক্রিন পরিবর্তন, রিফ্রেশ বা অন্য অ্যাপ ওপেন করার চেষ্টা করেছ।</p>
+        <p><strong>তোমার পরীক্ষাটি চিরতরে বাতিল এবং লক করা হলো।</strong></p>
+    </div>
+</div>
+
+<script>
+    // ৪৫টি গুরুত্বপূর্ণ প্রশ্নের নিখুঁত ডাটাসেট (১টি সঠিক এবং ৩টি ভুল অপশন সহ)
+    const questions = [
+        {"num": 1, "q": "সম্মিলিত জাতিপুঞ্জ কত সালে প্রতিষ্ঠিত হয়?", "a": "১৯৪৫ খ্রিঃ", "options": ["১৯৪৫ খ্রিঃ", "১৯৩৯ খ্রিঃ", "১৯১৪ খ্রিঃ", "১৯৫০ খ্রিঃ"]},
+        {"num": 2, "q": "নিরাপত্তা পরিষদের স্থায়ী সদস্যসংখ্যা কত?", "a": "৫ টি", "options": ["৫ টি", "১০ টি", "১৫ টি", "২০ টি"]},
+        {"num": 3, "q": "'A History of the league of Nation' - বইটির রচয়িতা কে?", "a": "Francis Paul Walters", "options": ["Francis Paul Walters", "Woodrow Wilson", "Winston Churchill", "Kofi Annan"]},
+        {"num": 4, "q": "দ্বিতীয় বিশ্বযুদ্ধ কবে শুরু হয়?", "a": "১৯৩৯ খ্রিঃ", "options": ["১৯৩৯ খ্রিঃ", "১৯১৪ খ্রিঃ", "১৯৪৫ খ্রিঃ", "১৯৫০ খ্রিঃ"]},
+        {"num": 5, "q": "আটলান্টিক সনদ কবে ঘোষিত হয়?", "a": "১৯৪১ খ্রিঃ", "options": ["১৯৪১ খ্রিঃ", "১৯৪২ খ্রিঃ", "১৯৪৫ খ্রিঃ", "১৯৩৯ খ্রিঃ"]},
+        {"num": 6, "q": "ওয়াশিংটন ঘোষণা কবে হয়?", "a": "১৯৪২ খ্রিঃ", "options": ["১৯৪২ খ্রিঃ", "১৯৪১ খ্রিঃ", "১৯৪৫ খ্রিঃ", "১৯৫০ খ্রিঃ"]},
+        {"num": 7, "q": "ইয়ালটা সম্মেলন কবে হয়?", "a": "১৯৪৫ খ্রিঃ", "options": ["১৯৪৫ খ্রিঃ", "১৯৪৩ খ্রিঃ", "১৯৪৪ খ্রিঃ", "১৯৪৬ খ্রিঃ"]},
+        {"num": 8, "q": "বর্তমানে জাতিপুঞ্জের সদস্যসংখ্যা কত?", "a": "১৯৩ টি", "options": ["১৯৩ টি", "১৯১ টি", "১৯২ টি", "১৯৫ টি"]},
+        {"num": 9, "q": "নিরাপত্তা পরিষদের সদস্যসংখ্যা কত?", "a": "১৫ টি", "options": ["১৫ টি", "৫ টি", "১০ টি", "২০ টি"]},
+        {"num": 10, "q": "অছি পরিষদের বর্তমান সদস্যসংখ্যা কত?", "a": "কাজ স্থগিত (০)", "options": ["কাজ স্থগিত (০)", "৫ জন", "১১ জন", "১৫ জন"]},
+        {"num": 11, "q": "আন্তর্জাতিক বিচারালয়ে বিচারপতির সংখ্যা কত?", "a": "১৫ জন", "options": ["১৫ জন", "৯ জন", "১০ জন", "২০ জন"]},
+        {"num": 12, "q": "নিরাপত্তা পরিষদের অস্থায়ী সদস্যদের কার্যকালের মেয়াদ কত?", "a": "২ বছর", "options": ["২ বছর", "১ বছর", "৩ বছর", "৫ বছর"]},
+        {"num": 13, "q": "আন্তর্জাতিক বিচারালয়ে বিচারপতিদের কার্যকালের মেয়াদ কত?", "a": "৯ বছর", "options": ["৯ বছর", "৫ বছর", "৭ বছর", "১০ বছর"]},
+        {"num": 14, "q": "জাতিপুঞ্জের সনদে প্রস্তাবনার সংখ্যা কত?", "a": "১টি", "options": ["১টি", "২টি", "৩টি", "৫টি"]},
+        {"num": 15, "q": "জাতিপুঞ্জের সনদে অধ্যায় সংখ্যা কত?", "a": "১৯টি", "options": ["১৯টি", "১১টি", "১৫টি", "২১টি"]},
+        {"num": 16, "q": "জাতিপুঞ্জের সনদে ধারা সংখ্যা কত?", "a": "১১১টি", "options": ["১১১টি", "১০০টি", "১২১টি", "১৫০টি"]},
+        {"num": 17, "q": "সুইজারল্যান্ড জাতিপুঞ্জের সদস্যপদ কবে গ্রহণ করে?", "a": "২০০২ সালে", "options": ["২০০২ সালে", "১৯৪৫ সালে", "১৯৯৫ সালে", "২০১০ সালে"]},
+        {"num": 18, "q": "সানফ্রানসিসকো সম্মেলন কবে হয়?", "a": "১৯৪৫ খ্রিঃ", "options": ["১৯৪৫ খ্রিঃ", "১৯৪২ খ্রিঃ", "১৯৪৪ খ্রিঃ", "১৯৪৬ খ্রিঃ"]},
+        {"num": 19, "q": "সাধারণসভায় অধিবেশন বছরে কতবার বসে?", "a": "১ বার", "options": ["১ বার", "২ বার", "৩ বার", "৪ বার"]},
+        {"num": 20, "q": "জাতিপুঞ্জের প্রধান সংস্থার সংখ্যা কয়টি?", "a": "৬টি", "options": ["৬টি", "৪টি", "৫টি", "৭টি"]},
+        {"num": 21, "q": "নিরাপত্তা পরিষদের সভাপতির কার্যকালের মেয়াদ কত?", "a": "১ মাস", "options": ["১ মাস", "৬ মাস", "১ বছর", "২ বছর"]},
+        {"num": 22, "q": "জাতিপুঞ্জের প্রথম মহাসচিব কে ছিলেন?", "a": "ট্রিগভিলি", "options": ["ট্রিগভিলি", "হ্যামারশিল্ড", "উ-থান্ট", "কুয়েলার"]},
+        {"num": 23, "q": "সুয়েজ সমস্যা সমাধানে উদ্যোগ কে গ্রহণ করেছিল?", "a": "হ্যামারশিল্ড", "options": ["হ্যামারশিল্ড", "ট্রিগভিলি", "উ-থান্ট", "কুয়েলার"]},
+        {"num": 24, "q": "কঙ্গো সমস্যা সমাধানে কে উদ্যোগ গ্রহণ করেছিল?", "a": "উ-থান্ট", "options": ["উ-থান্ট", "ট্রিগভিলি", "হ্যামারশিল্ড", "কুয়েলার"]},
+        {"num": 25, "q": "ইরাক-ইরান যুদ্ধ বন্ধ করার উদ্যোগ কে নিয়েছিলেন?", "a": "কুয়েলার", "options": ["কুয়েলার", "ট্রিগভিলি", "হ্যামারশিল্ড", "উ-থান্ট"]},
+        {"num": 26, "q": "জাতিপুঞ্জের মহাসচিব ট্রিগভিলি এর কার্যকাল কত ছিল?", "a": "১৯৪৬ - ১৯৫২", "options": ["১৯৪৬ - ১৯৫২", "১৯৫৩ - ১৯৬১", "১৯৬১ - ১৯৭১", "১৯৮২ - ১৯৯১"]},
+        {"num": 27, "q": "WHO এর সদর দপ্তর কোথায় অবস্থিত?", "a": "জেনেভা", "options": ["জেনেভা", "নিউ ইয়র্ক", "প্যারিস", "ওয়াশিংটন"]},
+        {"num": 28, "q": "UNICEF এর সদর দপ্তর কোথায় অবস্থিত?", "a": "নিউ ইয়র্ক", "options": ["নিউ ইয়র্ক", "জেনেভা", "প্যারিস", "রোম"]},
+        {"num": 29, "q": "World Bank এর সদর দপ্তর কোথায় অবস্থিত?", "a": "ওয়াশিংটন", "options": ["ওয়াশিংটন", "নিউ ইয়র্ক", "লন্ডন", "জেনেভা"]},
+        {"num": 30, "q": "UNESCO এর সদর দপ্তর কোথায় অবস্থিত?", "a": "প্যারিস", "options": ["প্যারিস", "লন্ডন", "জেনেভা", "নিউ ইয়র্ক"]},
+        {"num": 31, "q": "বিশ্ব স্বাস্থ্য দিবস কবে পালিত হয়?", "a": "৭ এপ্রিল", "options": ["৭ এপ্রিল", "১০ ডিসেম্বর", "৫ জুন", "১ মে"]},
+        {"num": 32, "q": "বিশ্ব মানবাধিকার দিবস কবে পালিত হয়?", "a": "১০ ডিসেম্বর", "options": ["১০ ডিসেম্বর", "৭ এপ্রিল", "২৪ অক্টোবর", "৫ সেপ্টেম্বর"]},
+        {"num": 33, "q": "জাতিপুঞ্জের সংবিধান কাকে বলা হয়?", "a": "সনদ বা Charter কে", "options": ["সনদ বা Charter কে", "সংবিধি বা Statute", "ম্যাগনা কার্টা", "ডিক্লারেশন"]},
+        {"num": 34, "q": "আন্তর্জাতিক বিচারালয়ের স্বতন্ত্র সংবিধান কী নামে পরিচিত?", "a": "সংবিধি বা Statute", "options": ["সংবিধি বা Statute", "সনদ বা Charter", "আইন বই", "অধ্যাদেশ"]},
+        {"num": 35, "q": "নিরাপত্তা পরিষদের স্থায়ী সদস্যদের বিশেষ ক্ষমতাকে কী বলে?", "a": "ভেটো", "options": ["ভেটো", "অধ্যাদেশ", "পরম ক্ষমতা", "বিশেষ ভোট"]},
+        {"num": 36, "q": "'আটলান্টিক সনদ' স্বাক্ষরিত হয় কোন যুদ্ধজাহাজে?", "a": "Prince of Wales", "options": ["Prince of Wales", "Titanic", "HMS Victory", "Lusitania"]},
+        {"num": 37, "q": "জাতিপুঞ্জের সাধারণ সভাকে কী বলে?", "a": "বিশ্ব আইনসভা", "options": ["বিশ্ব আইনসভা", "বিশ্ব আদালত", "বিশ্ব সচিবালয়", "আন্তর্জাতিক ফোরাম"]},
+        {"num": 38, "q": "জাতিপুঞ্জের বর্তমান মহাসচিব কে?", "a": "আন্তোনিও গুতেরেস", "options": ["আন্তোনিও গুতেরেস", "বান কি মুন", "কোফি আনান", "বুত্রোস ঘালি"]},
+        {"num": 39, "q": "জাতিপুঞ্জের ১৯৩ তম সদস্য হিসেবে অন্তর্ভুক্ত হয় কোন দেশ?", "a": "দক্ষিণ সুদান", "options": ["দক্ষিণ সুদান", "পূর্ব তিমুর", "মন্টিনিগ্রো", "সুইজারল্যান্ড"]},
+        {"num": 40, "q": "UNICEF কত সালে প্রতিষ্ঠিত হয়?", "a": "১৯৪৬ খ্রিঃ", "options": ["১৯৪৬ খ্রিঃ", "১৯৪৫ খ্রিঃ", "১৯৪৮ খ্রিঃ", "১৯৫০ খ্রিঃ"]},
+        {"num": 41, "q": "বিশ্বব্যাংক কবে প্রতিষ্ঠিত হয়?", "a": "১৯৪৪ খ্রিঃ", "options": ["১৯৪৪ খ্রিঃ", "১৯৪৫ খ্রিঃ", "১৯磁ক খ্রিঃ", "১৯৫০ খ্রিঃ"]},
+        {"num": 42, "q": "কবে প্যালেস্টাইন জাতিপুঞ্জের 'পর্যবেক্ষক রাষ্ট্র'-এর মর্যাদা পায়?", "a": "২০১২ সালে", "options": ["২০১২ সালে", "২০১০ সালে", "২০১৫ সালে", "২০০০ সালে"]},
+        {"num": 43, "q": "কত সালে চীন নিরাপত্তা পরিষদের স্থায়ী সদস্যপদ পায়?", "a": "১৯৭১ সালে", "options": ["১৯৭১ সালে", "১৯৪৫ সালে", "১৯৫০ সালে", "১৯৮০ সালে"]},
+        {"num": 44, "q": "Paris Peace Conference কবে অনুষ্ঠিত হয়?", "a": "১৯১৯ সালে", "options": ["১৯১৯ সালে", "১৯৪৫ সালে", "১৯৩৯ সালে", "১৯১৪ সালে"]},
+        {"num": 45, "q": "জাতিপুঞ্জের সাধারণ অধিবেশন কবে বসে?", "a": "প্রতি বছর সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার", "options": ["প্রতি বছর সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার", "প্রতি বছর জানুয়ারি মাসের প্রথম সোমবার", "প্রতি বছর অক্টোবর মাসের দ্বিতীয় বুধবার", "প্রতি বছর ডিসেম্বর মাসের শেষ শুক্রবার"]}
+    ];
+
+    let isQuizStarted = false;
+    let isQuizSubmitted = false;
+
+    // লোড হওয়ার সাথে সাথে মেমোরি চেক (ওয়ান-টাইম এক্সাম প্রটেকশন)
+    window.onload = function() {
+        if (localStorage.getItem("quiz_status") === "locked" || localStorage.getItem("quiz_status") === "submitted") {
+            showLockScreen();
+        }
+    };
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function loadQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        
+        questions.forEach((q, index) => {
+            const qBlock = document.createElement('div');
+            qBlock.className = 'question-block';
+            
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerText = `${index + 1}. ${q.q}`;
+            qBlock.appendChild(qText);
+            
+            const optsList = document.createElement('ul');
+            optsList.className = 'options-list';
+            
+            let shuffledOpts = [...q.options];
+            shuffleArray(shuffledOpts);
+            
+            shuffledOpts.forEach(opt => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                
+                const label = document.createElement('label');
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question_${q.num}`;
+                radio.value = opt;
+                
+                const span = document.createElement('span');
+                span.innerText = opt;
+                
+                label.appendChild(radio);
+                label.appendChild(span);
+                li.appendChild(label);
+                optsList.appendChild(li);
+            });
+            
+            qBlock.appendChild(optsList);
+            container.appendChild(qBlock);
+        });
+    }
+
+    function startQuiz() {
+        if (localStorage.getItem("quiz_status") === "locked" || localStorage.getItem("quiz_status") === "submitted") {
+            showLockScreen();
+            return;
+        }
+
+        const nameInput = document.getElementById('studentName').value.trim();
+        if (!nameInput) {
+            alert('অনুগ্রহ করে পরীক্ষা শুরু করার আগে তোমার নাম লেখো!');
+            return;
+        }
+        
+        document.getElementById('displayStudentName').innerText = nameInput;
+        document.getElementById('startScreen').style.display = 'none';
+        document.getElementById('quizArea').style.display = 'block';
+        
+        loadQuestions();
+        isQuizStarted = true;
+        localStorage.setItem("quiz_status", "started");
+    }
+
+    // অ্যান্টি-চিট প্রোটেকশন (অন্য উইন্ডো বা ট্যাবে গেলেই লক)
+    window.addEventListener('blur', function() {
+        if (isQuizStarted && !isQuizSubmitted) {
+            triggerLock();
+        }
+    });
+
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden && isQuizStarted && !isQuizSubmitted) {
+            triggerLock();
+        }
+    });
+
+    function triggerLock() {
+        isQuizSubmitted = true;
+        localStorage.setItem("quiz_status", "locked");
+        showLockScreen();
+    }
+
+    function showLockScreen() {
+        document.getElementById('quizArea').style.display = 'none';
+        document.getElementById('startScreen').style.display = 'none';
+        document.getElementById('resultScreen').style.display = 'none';
+        document.getElementById('lockScreen').style.display = 'block';
+    }
+
+    function submitQuiz(event) {
+        event.preventDefault();
+        if (isQuizSubmitted) return;
+        
+        isQuizSubmitted = true;
+        let score = 0;
+        const nameInput = document.getElementById('studentName').value.trim();
+        const reviewContainer = document.getElementById('reviewContainer');
+        reviewContainer.innerHTML = '';
+        
+        let wrongAnswersCount = 0;
+
+        questions.forEach((q) => {
+            const selectedOpt = document.querySelector(`input[name="question_${q.num}"]:checked`);
+            
+            if (selectedOpt && selectedOpt.value === q.a) {
+                // সঠিক উত্তরের জন্য ১ নম্বর যোগ হবে
+                score += 1;
+            } else {
+                // ভুল উত্তর দিলে বা ফাঁকা রাখলে ০ পাবে এবং সেটি নিচে দেখাবে
+                wrongAnswersCount++;
+                const studentAnswer = selectedOpt ? selectedOpt.value : "তুমি কোনো উত্তর দাওনি (ফাঁকা রেখেছ)";
+                
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div class="review-q">প্রশ্ন ${wrongAnswersCount}: ${q.q}</div>
+                    <div class="review-wrong">❌ তোমার দেওয়া ভুল উত্তর: ${studentAnswer}</div>
+                    <div class="review-correct">✓ সঠিক বইয়ের উত্তর: ${q.a}</div>
+                `;
+                reviewContainer.appendChild(card);
+            }
+        });
+        
+        if (wrongAnswersCount === 0) {
+            reviewContainer.innerHTML = '<div class="no-errors">🎉 অসাধারণ! তোমার একটি উত্তরও ভুল হয়নি। তুমি ১০০% নম্বর পেয়েছ!</div>';
+        }
+
+        localStorage.setItem("quiz_status", "submitted");
+        
+        document.getElementById('quizArea').style.display = 'none';
+        document.getElementById('resultStudentName').innerText = nameInput;
+        document.getElementById('scoreText').innerText = score;
+        document.getElementById('resultScreen').style.display = 'block';
+        
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+</script>
+</body>
+                                     </html>
+                                     
